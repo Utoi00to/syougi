@@ -1,0 +1,91 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+    
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no">
+    
+    <script src="cordova.js"></script>
+    <script src="components/loader.js"></script>
+    <link rel="stylesheet" href="components/loader.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        document.addEventListener("deviceready", onDeviceReady, false);
+        function onDeviceReady() {
+            console.log("Monaca is ready");
+        }
+
+        
+
+    </script>
+
+</head>
+<body>
+
+  <div id="page1">
+    <h1>自己紹介</h1>
+    <div class="star">★</div>
+    <div class="shikaku">
+        <botton class="info-box box1" onclick="toggleBox(this,'名前<br>↑クリック','峯松ひなの')">
+            名前<br><span class="blue-text">↑クリック</span>
+        </botton>
+
+        <botton class="info-box box2" onclick="toggleBox(this,'趣味<br>↑クリック','ゲーム')">
+            趣味<br><span class="blue-text">↑クリック</span>
+        </botton>
+
+        <botton class="info-box box3" onclick="toggleBox(this,'バイト<br>↑クリック','塾講師')">
+            バイト<br><span class="blue-text">↑クリック</span>
+        </botton>
+      </div>
+
+    <button id="detail-btn">詳しくは</button>
+  </div>
+      
+            
+
+    <div id="page2" style="display: none;">
+        <p>ここに詳しい内容を書きます。</p>
+            <button id="back-btn">戻る</button>
+    </div>
+    
+
+
+
+    <script>
+        function toggleBox(element, defaultText, activeText){
+            element.classList.toggle("active");
+            if (element.classList.contains("active")){
+                element.textContent=activeText;
+            }else{
+                element.innerHTML=defaultText;
+            }
+        }
+        document.addEventListener('init', function(event) {
+  var page = event.target;
+  if (page.matches('#first-page')) {
+    page.querySelector('#push-button').onclick = function() {
+      document.querySelector('#navigator').pushPage('page2.html');
+    };
+  }
+});
+    </script>
+
+<script>
+    // 「詳しくは」を押したとき
+    document.getElementById('detail-btn').onclick = function() {
+        document.getElementById('page1').style.display = 'none';
+        document.getElementById('page2').style.display = 'block';
+    };
+
+    // 「戻る」を押したとき
+    document.getElementById('back-btn').onclick = function() {
+        document.getElementById('page2').style.display = 'none';
+        document.getElementById('page1').style.display = 'block';
+    };
+</script>
+  
+</body>
+</html>
